@@ -101,11 +101,12 @@ async function recordSignUp(context: APIContext, supabase: ReturnType<typeof cre
       .is("attribution_captured_at", null)
       .select("user_id")
       .maybeSingle();
+    // A missing attribution column (live Supabase has not applied 202611120001) must not
+    // swallow the signup answer or sign_up. Log it and continue. An empty result with no
+    // error means this signup was already recorded, so do not send sign_up again.
     if (saved.error) {
       console.error("[auth] signup attribution not saved", { code: saved.error.code, message: saved.error.message });
-      return;
-    }
-    if (!saved.data) {
+    } else if (!saved.data) {
       if (staged.fromCookie) clearSignupSourceCookie(context);
       if (staged.fromMetadata) await clearStagedSignupSource(user.id);
       return;

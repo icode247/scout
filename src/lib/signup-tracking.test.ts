@@ -97,14 +97,32 @@ describe("signup tracking in /auth/callback", () => {
     expect(sent.some((event) => event.name === "sign_up")).toBe(false);
   });
 
-  it("still signs the member in when the columns are missing", async () => {
+  it("still signs the member in and sends sign_up when the attribution columns are missing", async () => {
     const user = { id: "u1", created_at: new Date().toISOString(), user_metadata: {} };
     state.supabase = fakeSupabase(user, { updateError: true });
     const errors = vi.spyOn(console, "error").mockImplementation(() => {});
     const response = await signIn(cookies);
+    expect(errors).toHaveBeenCalled();
     errors.mockRestore();
     expect(response.headers.get("location")).toBe("/onboarding");
-    expect(sent.some((event) => event.name === "sign_up")).toBe(false);
+    const signUp = sent.find((event) => event.name === "sign_up");
+    expect(signUp.params).toMatchObject({ method: "magic_link" });
+    expect(signUp.params).not.toHaveProperty("signup_source");
+  });
+
+  it("still saves the signup answer and sends signup_source when the attribution update fails", async () => {
+    const user = {
+      id: "u1", email: "new@example.com", created_at: new Date().toISOString(), user_metadata: {},
+      app_metadata: { signup_heard_from: "other", signup_heard_from_other: "A podcast" },
+    };
+    state.supabase = fakeSupabase(user, { updateError: true });
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    await signIn(cookies);
+    errors.mockRestore();
+    expect(state.supabase.updates.map((update: any) => update.value)).toContainEqual({ heard_from: "other" });
+    const signUp = sent.find((event) => event.name === "sign_up");
+    expect(signUp.params.signup_source).toBe("other");
+    expect(JSON.stringify(signUp)).not.toContain("podcast");
   });
 
   it("saves a staged signup answer and sends signup_source without the free text", async () => {

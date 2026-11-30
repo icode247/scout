@@ -33,28 +33,23 @@ const person = { full_name: "Ada Lovelace", email: "Ada@Example.com", primary_ro
 
 beforeEach(() => { inserts.length = 0; });
 
-describe("booking lead source", () => {
-  it("stores null when the field is skipped", async () => {
-    const response = await submit(person);
+describe("booking lead insert", () => {
+  it("writes the live booking_leads columns and ignores a source answer", async () => {
+    const response = await submit({ ...person, heard_from: "google", heard_from_other: "A podcast" });
     expect(response.status).toBe(200);
-    expect(inserts[0]).toMatchObject({ email: "ada@example.com", heard_from: null, heard_from_other: null });
-  });
-
-  it("stores an option and drops free text that is not Other", async () => {
-    await submit({ ...person, heard_from: "google", heard_from_other: "not stored" });
-    expect(inserts[0]).toMatchObject({ heard_from: "google", heard_from_other: null });
-  });
-
-  it("stores Other text and ignores unknown option values", async () => {
-    await submit({ ...person, heard_from: "other", heard_from_other: "  A  podcast " });
-    expect(inserts[0]).toMatchObject({ heard_from: "other", heard_from_other: "A podcast" });
-    inserts.length = 0;
-    await submit({ ...person, heard_from: "chatgpt", heard_from_other: "nope" });
-    expect(inserts[0]).toMatchObject({ heard_from: null, heard_from_other: null });
+    expect(inserts[0]).toEqual({
+      first_name: "Ada",
+      last_name: "Lovelace",
+      email: "ada@example.com",
+      primary_role: "Engineer",
+      source_path: "",
+    });
+    expect(inserts[0]).not.toHaveProperty("heard_from");
+    expect(inserts[0]).not.toHaveProperty("heard_from_other");
   });
 
   it("does not save a honeypot submission", async () => {
-    const response = await submit({ ...person, website: "https://spam.example", heard_from: "google" });
+    const response = await submit({ ...person, website: "https://spam.example" });
     expect(response.status).toBe(200);
     expect(inserts).toEqual([]);
   });
