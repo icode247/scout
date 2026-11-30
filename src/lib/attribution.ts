@@ -207,6 +207,85 @@ export function heardFromValue(choice: unknown, otherText?: unknown): string | n
   return detail ? `other: ${detail}` : "other";
 }
 
+/**
+ * Answers for "How did you hear about ApplyScout?" on the signup form and /book-call.
+ * Values are stable and are not the onboarding list above (`chatgpt` stays `chatgpt`;
+ * this list uses `chatgpt_ai`). Onboarding's "other: <text>" shape is not rewritten.
+ */
+export const SIGNUP_HEARD_FROM_OPTIONS = [
+  ["google", "Google"],
+  ["chatgpt_ai", "ChatGPT or another AI tool"],
+  ["other_search", "Bing or another search engine"],
+  ["linkedin", "LinkedIn"],
+  ["reddit", "Reddit"],
+  ["instagram", "Instagram"],
+  ["youtube", "YouTube"],
+  ["friend", "A friend or colleague"],
+  ["other", "Other (tell us)"],
+] as const;
+
+export const SIGNUP_HEARD_FROM_VALUES = SIGNUP_HEARD_FROM_OPTIONS.map(([value]) => value);
+
+export type SignupHeardFrom = {
+  heard_from: (typeof SIGNUP_HEARD_FROM_OPTIONS)[number][0];
+  heard_from_other: string | null;
+};
+
+/** A signup or booking answer, or null when the field was skipped or the value is not one of the options. */
+export function signupHeardFrom(choice: unknown, otherText?: unknown): SignupHeardFrom | null {
+  const picked = typeof choice === "string" ? choice.trim() : "";
+  const match = SIGNUP_HEARD_FROM_OPTIONS.find(([value]) => value === picked);
+  if (!match) return null;
+  const [heardFrom] = match;
+  if (heardFrom !== "other") return { heard_from: heardFrom, heard_from_other: null };
+  return { heard_from: "other", heard_from_other: clean(otherText, 120) };
+}
+
+/** Staged on the auth user until the account's first sign-in. Not a profile column. */
+export const SIGNUP_SOURCE_META_KEY = "signup_heard_from";
+export const SIGNUP_SOURCE_OTHER_META_KEY = "signup_heard_from_other";
+
+/** Same-browser backup for the email-link fallback. The value is bound to the address that submitted the form. */
+export const SIGNUP_SOURCE_COOKIE = "scout_signup_source";
+export const SIGNUP_SOURCE_MAX_AGE_SECONDS = 60 * 60 * 24;
+
+/** app_metadata patch. Nulls clear a previous answer when the field was left blank. */
+export function signupSourceMetadata(source: SignupHeardFrom | null): Record<string, string | null> {
+  return {
+    [SIGNUP_SOURCE_META_KEY]: source?.heard_from ?? null,
+    [SIGNUP_SOURCE_OTHER_META_KEY]: source?.heard_from_other ?? null,
+  };
+}
+
+export function signupSourceFromMetadata(meta: unknown): SignupHeardFrom | null {
+  if (!meta || typeof meta !== "object") return null;
+  const record = meta as Record<string, unknown>;
+  return signupHeardFrom(record[SIGNUP_SOURCE_META_KEY], record[SIGNUP_SOURCE_OTHER_META_KEY]);
+}
+
+export function encodeSignupSource(email: string, source: SignupHeardFrom): string {
+  return encodeURIComponent(JSON.stringify({
+    email: email.trim().toLowerCase(),
+    heard_from: source.heard_from,
+    heard_from_other: source.heard_from_other,
+  }));
+}
+
+/** The cookie answer, or null when it is missing, invalid, or was staged for a different email. */
+export function signupSourceFromCookie(raw: unknown, email: string | null | undefined): SignupHeardFrom | null {
+  const expected = (email || "").trim().toLowerCase();
+  if (!expected || typeof raw !== "string" || !raw) return null;
+  let value: any = raw;
+  try { value = JSON.parse(raw); }
+  catch {
+    try { value = JSON.parse(decodeURIComponent(raw)); } catch { return null; }
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const cookieEmail = typeof value.email === "string" ? value.email.trim().toLowerCase() : "";
+  if (cookieEmail !== expected) return null;
+  return signupHeardFrom(value.heard_from, value.heard_from_other);
+}
+
 type FirstTouchEnv = {
   url: string;
   referrer: string;

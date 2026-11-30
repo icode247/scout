@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   FIRST_TOUCH_KEY, aiSourceOf, attributionColumns, captureFirstTouch, cleanReferrer, decodeFirstTouch,
-  encodeFirstTouch, heardFromValue, isNewSignup, parseFirstTouch,
+  encodeFirstTouch, encodeSignupSource, heardFromValue, isNewSignup, parseFirstTouch, signupHeardFrom,
+  signupSourceFromCookie, signupSourceFromMetadata, signupSourceMetadata,
 } from "./attribution";
 import { googleSessionCookieName, googleSessionIdFromCookie } from "./google-analytics";
 
@@ -155,6 +156,24 @@ describe("signup helpers", () => {
     expect(heardFromValue("other", "  A  newsletter ")).toBe("other: A newsletter");
     expect(heardFromValue("other", "")).toBe("other");
     expect(heardFromValue("google", "ignored")).toBe("google");
+    expect(heardFromValue("chatgpt_ai")).toBeNull();
+  });
+
+  it("stores the signup-source options without remapping onboarding answers", () => {
+    expect(signupHeardFrom("")).toBeNull();
+    expect(signupHeardFrom("chatgpt")).toBeNull();
+    expect(signupHeardFrom("other_ai")).toBeNull();
+    expect(signupHeardFrom("other: A podcast")).toBeNull();
+    expect(signupHeardFrom("chatgpt_ai")).toEqual({ heard_from: "chatgpt_ai", heard_from_other: null });
+    expect(signupHeardFrom("google", "ignored")).toEqual({ heard_from: "google", heard_from_other: null });
+    expect(signupHeardFrom("other", "")).toEqual({ heard_from: "other", heard_from_other: null });
+    expect(signupHeardFrom("other", "  A  podcast ")).toEqual({ heard_from: "other", heard_from_other: "A podcast" });
+    expect(signupHeardFrom("other", "x".repeat(200))?.heard_from_other).toHaveLength(120);
+    expect(signupSourceMetadata(null)).toEqual({ signup_heard_from: null, signup_heard_from_other: null });
+    expect(signupSourceFromMetadata({ signup_heard_from: "friend" })).toEqual({ heard_from: "friend", heard_from_other: null });
+    const encoded = encodeSignupSource("New@Example.com", { heard_from: "other", heard_from_other: "A newsletter" });
+    expect(signupSourceFromCookie(encoded, "new@example.com")).toEqual({ heard_from: "other", heard_from_other: "A newsletter" });
+    expect(signupSourceFromCookie(encoded, "other@example.com")).toBeNull();
   });
 });
 

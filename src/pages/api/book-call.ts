@@ -3,6 +3,7 @@ import { errorMessage, json } from "../../lib/api";
 import { createSupabaseServiceClient } from "../../lib/supabase";
 import { clientIp, rateLimit, tooManyRequests } from "../../lib/rate-limit";
 import { getPostHogServer } from "../../lib/posthog-server";
+import { signupHeardFrom } from "../../lib/attribution";
 
 export const prerender = false;
 
@@ -30,12 +31,17 @@ export const POST: APIRoute = async (context) => {
     // so the first word is the first name and the rest (possibly empty) the last.
     const fullName = text((body as any).full_name, LIMITS.full_name).replace(/\s+/g, " ");
     const [firstName, ...rest] = fullName.split(" ");
+    // Same options as the signup form. Skipped or unknown answers are NULL, not "".
+    // Free text is stored only for `other`, and is not returned to the browser.
+    const source = signupHeardFrom((body as any).heard_from, (body as any).heard_from_other);
     const lead = {
       first_name: firstName || "",
       last_name: rest.join(" "),
       email: text((body as any).email, LIMITS.email).toLowerCase(),
       primary_role: text((body as any).primary_role, LIMITS.primary_role) || null,
       source_path: text((body as any).source_path, LIMITS.source_path),
+      heard_from: source?.heard_from ?? null,
+      heard_from_other: source?.heard_from_other ?? null,
     };
 
     if (!lead.first_name) return json({ error: "Enter your name." }, { status: 400 });

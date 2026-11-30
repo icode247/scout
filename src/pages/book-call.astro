@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
+import HeardFromField from "../components/HeardFromField.astro";
 import { BOOK_CALL_EVENT_SENDS } from "../lib/book-call-events";
+import { SIGNUP_HEARD_FROM_VALUES } from "../lib/attribution";
 
 const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL?.trim() || "https://calendly.com/hello-applyscout/scout-strategy-call";
 ---
@@ -32,6 +34,7 @@ const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL?.trim() || "https://cale
               <label class="text-sm font-bold sm:col-span-2">Full name<input name="full_name" autocomplete="name" maxlength="160" required class="mt-2 w-full rounded-xl border border-ink/15 px-4 py-3 font-normal outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200" /></label>
               <label class="text-sm font-bold sm:col-span-2">Email<input name="email" type="email" autocomplete="email" maxlength="254" required class="mt-2 w-full rounded-xl border border-ink/15 px-4 py-3 font-normal outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200" /></label>
               <label class="text-sm font-bold sm:col-span-2">What role are you looking for? <span class="font-normal text-ink-muted">(optional)</span><input name="primary_role" maxlength="120" placeholder="e.g. Product designer, remote" class="mt-2 w-full rounded-xl border border-ink/15 px-4 py-3 font-normal outline-none transition placeholder:text-ink-muted focus:border-brand-600 focus:ring-2 focus:ring-brand-200" /></label>
+              <HeardFromField idPrefix="booking" class="sm:col-span-2" selectClass="mt-2 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 font-normal outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200" inputClass="mt-2 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 font-normal outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200" />
               <label class="sr-only" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
             </div>
 
@@ -62,7 +65,7 @@ const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL?.trim() || "https://cale
     </div>
   </section>
 
-  <script define:vars={{ calendlyUrl, eventSends: BOOK_CALL_EVENT_SENDS }}>
+  <script define:vars={{ calendlyUrl, eventSends: BOOK_CALL_EVENT_SENDS, signupSourceValues: SIGNUP_HEARD_FROM_VALUES }}>
     const form = document.getElementById("booking-details");
     const calendar = document.getElementById("booking-calendar");
     const confirmation = document.getElementById("booking-confirmation");
@@ -137,6 +140,12 @@ const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL?.trim() || "https://cale
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || "We could not save your details.");
+        // One GA4 generate_lead per saved lead. signup_source is the option only; the free-text answer stays in booking_leads.
+        // The honeypot reply is a fake success and is not a saved lead, so it does not count.
+        const picked = signupSourceValues.includes(String(data.heard_from || "")) ? String(data.heard_from) : "";
+        if (!String(data.website || "").trim() && typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", picked ? { signup_source: picked } : {});
+        }
         openCalendar(data, result.leadId);
         track("Free Call Details Submitted", { lead_id: result.leadId, has_role: Boolean(data.primary_role) });
       } catch (error) {

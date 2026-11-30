@@ -3,6 +3,7 @@ import { assertSameOrigin, safeNext } from "../../../lib/api";
 import { createSupabaseServerClient, demoModeEnabled, getSupabaseConfig, publicSiteUrl, sealSupabaseCookies } from "../../../lib/supabase";
 import { rateLimit, clientIp } from "../../../lib/rate-limit";
 import { sendSignInLink } from "../../../lib/magic-link";
+import { SIGNUP_SOURCE_COOKIE, SIGNUP_SOURCE_MAX_AGE_SECONDS, encodeSignupSource, signupHeardFrom } from "../../../lib/attribution";
 
 export const prerender = false;
 
@@ -29,10 +30,19 @@ export const POST: APIRoute = async (context) => {
   const emailAllowed = (await rateLimit(supabase, `auth-otp-email:${email}`, { max: 5, windowSeconds: 600 })).allowed;
   if (!ipAllowed || !emailAllowed) return context.redirect(`/login?error=rate&next=${encodeURIComponent(next)}`, 303);
 
+  // Optional and never blocks the link. Null clears an answer staged for this address earlier.
+  const source = signupHeardFrom(form.get("heard_from"), form.get("heard_from_other"));
+  const stageCookie = () => {
+    const base = { path: "/", httpOnly: true, sameSite: "lax" as const, secure: import.meta.env.PROD };
+    if (!source) context.cookies.set(SIGNUP_SOURCE_COOKIE, "", { ...base, maxAge: 0 });
+    else context.cookies.set(SIGNUP_SOURCE_COOKIE, encodeSignupSource(email, source), { ...base, maxAge: SIGNUP_SOURCE_MAX_AGE_SECONDS });
+  };
+
   // Scout's own link works on any device. Fall back to Supabase's email only when
   // Resend is not configured or our send fails, so sign-in never goes dark.
   try {
-    if (await sendSignInLink(email, next, publicSiteUrl(context.request))) {
+    if (await sendSignInLink(email, next, publicSiteUrl(context.request), source)) {
+      stageCookie();
       sealSupabaseCookies(supabase);
       return context.redirect(`/login?sent=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`, 303);
     }
@@ -47,5 +57,7 @@ export const POST: APIRoute = async (context) => {
   // late cookie write does not land after headers are sent.
   sealSupabaseCookies(supabase);
   if (error) return context.redirect("/login?error=send", 303);
+  // Supabase's own link only opens in this browser, so the cookie is enough when our email is not sent.
+  stageCookie();
   return context.redirect(`/login?sent=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`, 303);
 };
