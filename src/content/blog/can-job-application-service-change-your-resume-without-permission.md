@@ -1,9 +1,11 @@
 ---
 title: "Can a Job Service Change Your Resume?"
 description: "A job application service should follow an explicit resume-editing policy. Learn which changes are safe, which require approval, and how to audit every version."
+seoDescription: "A job application service should not make unrestricted resume changes without permission. See safe tailoring, what needs approval, and how to audit it."
 coverImage: "/assets/blog/can-job-application-service-change-your-resume-without-permission-cover.webp"
 coverAlt: "Resume editing permission levels for a job application service"
 pubDate: 2026-08-26
+lastmod: 2026-11-30
 author: "Scout Editorial Team"
 pillar: "Application Accuracy & Safety"
 targetKeyword: "can a job application service change your resume"
