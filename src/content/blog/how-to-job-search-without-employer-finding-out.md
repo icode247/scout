@@ -1,9 +1,11 @@
 ---
 title: "How to Job Search Without Your Employer Knowing"
 description: "Keep a job search confidential while employed: LinkedIn Open to Work limits, notification settings, work devices, references, interviews, and what to say."
+seoDescription: "Stay off work devices and email, set LinkedIn Open to Work to Recruiters only, and ask employers not to contact your company. This is not invisibility."
 coverImage: "/assets/blog/how-to-job-search-without-employer-finding-out-cover.webp"
 coverAlt: "Scout guide to a confidential job search while employed"
 pubDate: 2026-09-01
+lastmod: 2026-11-30
 author: "Scout Editorial Team"
 pillar: "Job Search Strategy"
 targetKeyword: "job search while employed confidential"

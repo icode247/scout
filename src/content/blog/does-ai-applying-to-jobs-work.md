@@ -1,10 +1,12 @@
 ---
 title: "Does AI Applying to Jobs Work? What to Measure"
 description: "AI job applications can save time, but they do not guarantee interviews. Learn what works, what fails, and how to measure application quality."
+seoDescription: "AI applying can save time but cannot guarantee interviews. Run a four-week test and track qualified applications, wrong-fit rate, and interview screens."
 coverImage: "/assets/blog/does-ai-applying-to-jobs-work-cover.webp"
 coverAlt: "Scout guide explaining whether AI applying to jobs works"
 pubDate: 2026-06-16
 updatedDate: 2026-08-21
+lastmod: 2026-11-30
 author: "Scout Editorial Team"
 pillar: "Is It Safe? / Does It Work?"
 targetKeyword: "does AI applying to jobs work"
