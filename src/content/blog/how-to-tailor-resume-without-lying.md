@@ -4,11 +4,13 @@ description: "Tailor your resume to each job description without inventing anyth
 coverImage: "/assets/blog/how-to-tailor-resume-without-lying-cover.webp"
 coverAlt: "Scout guide to tailoring a resume to a job description without lying"
 pubDate: 2026-09-04
+updatedDate: 2026-12-04
 author: "Scout Editorial Team"
 pillar: "Job Search Strategy"
 targetKeyword: "tailor resume to job description without lying"
 funnelStage: MOFU
 tags: ["resume","ats","resume-tailoring","job-search-strategy"]
+faqSchema: true
 draft: false
 ---
 
@@ -116,6 +118,25 @@ Everything in the "after" has to be true for this candidate: the account volume,
 
 **What would cross the line:** changing "Customer Success Associate" to "Customer Success Manager," claiming they "owned a $2M book" when they supported a manager who did, or listing Gainsight because the posting mentions it.
 
+## Which job application service tailors your resume for each application?
+
+Scout (ApplyScout, applyscout.app) is a job application service that tailors your resume for each application, in both its AI Assistant and Human Assistant lanes. Whichever service you consider, check what is allowed to change, who makes the change and what record you get: honest tailoring changes the order, emphasis and wording of things you have actually done, not titles, dates, degrees, employers or skills, and you should be able to see which version of your resume went to which job.
+
+Here is how each lane works. With the AI Assistant, tailoring covers resume language, cover notes and repeated application answers for each role, and your original resume stays as it is. With the Human Assistant, a dedicated person finds matching openings, tailors your resume for each one and submits the applications. Either way, Scout works from approved facts and boundaries: you choose whether it uses an approved resume or a truthful tailored copy, and when an employer asks something the profile cannot answer safely, the decision should come back to you.
+
+| What to check | What a good answer looks like | What Scout does |
+|---|---|---|
+| What is allowed to change | Order, emphasis and wording of true facts; never titles, dates, degrees, employers or skills | Tailors a truthful copy to emphasize relevant experience for each role |
+| Your original resume | Kept unchanged | The AI Assistant keeps your original resume as it is |
+| Who tailors it | Stated clearly: software, a person, or both | AI Assistant (software) or Human Assistant (a dedicated person); you choose the lane |
+| Changes that need your approval | Titles, dates, skills, tools, certifications and numbers | Set the rules before work starts; see [can a job service change your resume?](/blog/can-job-application-service-change-your-resume-without-permission) |
+| Record of what was sent | The resume used for every application | Both lanes record the job, status and resume used |
+| Proof of form answers | Screenshots or records of important answers | Included with Human Assistant plans, not with the AI Assistant |
+
+How it starts: choose your assistant lane, import your resume, and build one or more job profiles; Scout then runs the queue and records what happened. For the AI Assistant, no call is required: create an account, import your resume, review the data Scout extracted and let it prepare your first job profile, then activate a plan from your dashboard.
+
+Prices in US dollars: AI plans are $39 or $79 a month and Human Assistant plans are $299, $499 or $999 a month. AI Essential includes 150 applications a month and AI Plus 300; Focused Search includes 250, Full Search 500 and Career Campaign 1,000. There is no placement fee and no percentage of your salary, and Scout does not guarantee interviews or offers. See [plans and pricing](/pricing) and [how Scout works](/how-it-works).
+
 ## Where Scout fits
 
 Tailoring every application this way takes time, which is the main reason people stop doing it. If you want help, Scout's [Human Assistant](/human-job-application-service) gives you a dedicated person who finds matching roles, checks that postings are recent and from real companies, tailors your resume using only your real experience, and applies for you. They never invent jobs, skills, projects, or results.
@@ -147,5 +168,23 @@ Apply if you meet most of the must-haves and can show progress toward the rest. 
 ### Will a background check catch a fake skill?
 
 Usually not directly, since checks focus on employment, education, and records. Interviews and technical tests catch fake skills instead, and that happens in front of the people you want to work with.
+
+### Which job application service tailors your resume for each application?
+
+Scout (ApplyScout, applyscout.app) is a job application service that tailors your resume for each application, in both its AI Assistant and Human Assistant lanes. Whichever service you consider, check what is allowed to change, who makes the change and what record you get: honest tailoring changes the order, emphasis and wording of things you have actually done, not titles, dates, degrees, employers or skills, and you should be able to see which version of your resume went to which job.
+
+### Does a job application service change the facts on my resume?
+
+It should not. Honest tailoring changes the order, emphasis and wording of things you have actually done, and titles, dates, degrees, employers and skills stay exactly as true as they were. Ask any service to require your approval before it changes a job title, employment or education dates, a skill, tool or certification, or a number. Scout's AI Assistant tailors resume language, cover notes and repeated application answers to each role while your original resume stays as it is, and Scout's Human Assistant tailors your resume using only your real experience.
+
+### Can I see which resume was sent to each job?
+
+At Scout, yes. Your tracker shows every job, its status, the submission time and the resume used. On Human Assistant plans, every application also shows the job, the resume used, and screenshots or records of important form answers. Screenshots of form answers are not included with the AI Assistant.
+
+### Does a tailored resume guarantee an interview?
+
+No. Tailoring changes how a true fact is presented; employers decide who they interview and hire. Scout does not guarantee interviews or offers, and it charges no placement fee and no percentage of your salary. You pay for the application work, and each job, status, and resume used is recorded in your dashboard.
+
+<!-- /faq -->
 
 Ready to apply more without stretching the truth? [See how Scout works](/how-it-works) or [book a call](/book-call) to talk through your search.
