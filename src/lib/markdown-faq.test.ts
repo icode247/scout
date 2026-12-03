@@ -28,6 +28,11 @@ describe("markdownFaq", () => {
     ]);
   });
 
+  it("reads a section headed FAQ and stops at the end comment", () => {
+    const body = "## FAQ\n\n### Does it work?\n\nYes.\n\n<!-- /faq -->\n\nClosing line with a [link](/pricing).\n";
+    expect(markdownFaq(body)).toEqual([{ question: "Does it work?", answer: "Yes." }]);
+  });
+
   it("throws when the post has no FAQ section", () => {
     expect(() => markdownFaq("## Something else\n\nText.")).toThrow();
   });

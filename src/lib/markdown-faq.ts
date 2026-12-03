@@ -3,20 +3,23 @@ export interface MarkdownFaqItem {
   answer: string;
 }
 
-const FAQ_HEADING = /^## Frequently asked questions\s*$/m;
+const FAQ_HEADING = /^## (?:Frequently asked questions|FAQ)\s*$/m;
+/** Next section, or the `<!-- /faq -->` comment that keeps a closing line out of the last answer. */
+const FAQ_END = /^(?:## |<!-- \/faq -->\s*$)/m;
 const LINK = /\[([^\]]+)\]\([^)\s]+\)/g;
 
 /**
  * Reads the visible FAQ out of a Markdown post: every `### Question` under
- * `## Frequently asked questions`, with the paragraph(s) below it as the answer.
+ * `## Frequently asked questions` (or `## FAQ`), with the paragraph(s) below it as the answer.
+ * The section ends at the next `## ` heading or at a `<!-- /faq -->` line.
  * Links become their anchor words, so FAQPage JSON-LD matches the page word for word.
  * Throws when there is nothing to read, so a post that asks for FAQPage cannot ship without one.
  */
 export function markdownFaq(body: string): MarkdownFaqItem[] {
   const start = body.search(FAQ_HEADING);
-  if (start === -1) throw new Error('markdownFaq: no "## Frequently asked questions" section');
+  if (start === -1) throw new Error('markdownFaq: no "## Frequently asked questions" or "## FAQ" section');
   const afterHeading = body.slice(start).replace(FAQ_HEADING, "");
-  const nextSection = afterHeading.search(/^## /m);
+  const nextSection = afterHeading.search(FAQ_END);
   const section = nextSection === -1 ? afterHeading : afterHeading.slice(0, nextSection);
 
   const items = section
