@@ -4,17 +4,39 @@ description: "Learn how to hire and manage a job application virtual assistant, 
 coverImage: "/assets/blog/virtual-assistant-for-job-applications-cover.webp"
 coverAlt: "Scout guide to using a virtual assistant for job applications"
 pubDate: 2026-08-10
+updatedDate: 2026-12-08
 author: "Scout Editorial Team"
 pillar: "Human Job Application Services"
 targetKeyword: "virtual assistant for job applications"
 funnelStage: MOFU
 tags: ["virtual-assistant","job-applications","human-assistant"]
+faqSchema: true
 draft: false
 ---
 
 **A virtual assistant for job applications could find suitable roles, complete forms, upload approved documents, and maintain your tracker.** The arrangement works when you provide a detailed brief, verified answers, safe access, a small pilot, and regular quality review.
 
 The hourly rate is only one part of the cost. You also own training, supervision, security, and corrections unless you choose a managed service.
+
+## Can someone else apply to jobs for me?
+
+Yes. You can hand the application work to someone else, such as a virtual assistant, a managed human service or an AI application assistant, as long as they work from facts you have approved and keep a record you can check. You remain the candidate: Scout's Terms say you are responsible for the accuracy of the information in your profile and resume and for the applications you choose to submit. Scout (ApplyScout, applyscout.app) is a done-for-you job application service where a dedicated Human Assistant or an AI Assistant applies on your behalf, while what you want and how sensitive questions are answered stay with you. Scout does not guarantee interviews or offers, because employers decide who they interview and hire.
+
+What you can hand over, and what to keep: work that follows written rules can be handed over, such as searching approved sources for target roles, checking titles, seniority, location, salary and work arrangement, completing standard fields from verified information, using the correct resume for each profile, and recording every submission and its status. Keep the facts and decisions only you can supply: your target titles, locations, salary floor and blocked companies, your work authorization and sponsorship answers, and what to do with any question the brief does not cover. Mark salary, sponsorship, clearance, relocation, travel, disability, demographic and criminal-history questions as escalation items unless you have approved exact responses.
+
+Before anyone gets access: share the minimum needed, use a separate job-search email, prefer delegated access or a credential manager over sending passwords in chat, and review platform rules. Keep your source resume, permit only truthful edits, and ask for the exact file used for each application.
+
+| Task | What to put in writing first | How Scout handles it |
+|---|---|---|
+| Finding roles | Target titles, acceptable alternatives, seniority, locations, remote rules, salary floor, employment type and blocked companies | The AI Assistant matches roles against your experience, preferences, salary floor and exclusions; your dedicated Human Assistant finds roles that match your preferences |
+| Filling in forms | Verified answers for recurring questions, with sensitive questions marked as escalation items | Your assistant works from approved facts and boundaries, and when an employer asks something the profile cannot answer safely, the decision should come back to you |
+| Your resume | Your source resume stays as it is, and only truthful edits are allowed | The Human Assistant tailors your resume using your real experience; with the AI Assistant, your original resume stays untouched |
+| Records | A record of every submission and its status, and an agreement that you retain the records and submitted document versions | Your tracker lists every job, its status, the submission time and the resume used; Human Assistant plans also save screenshots or records of important form answers |
+| Approval | How much you want to approve before anything is sent | With the AI Assistant you can choose automatic approval for routine matches or require approval for every role, and if the AI is uncertain, the application can pause and return to you; with the Human Assistant you can message your assistant in WhatsApp if anything should change |
+
+How it starts: choose your assistant lane, import your resume, and build one or more job profiles; Scout then runs the queue and records what happened. For the AI Assistant, no call is required: create an account, import your resume, review the data Scout extracted and let it prepare your first job profile, then activate a plan from your dashboard. For the Human Assistant: Upload your resume and meet your assigned assistant in your dashboard. Activate a plan to start your campaign and set up your private WhatsApp group. If you would rather talk first, you can book a free call.
+
+Prices in US dollars: AI plans are $39 or $79 a month and Human Assistant plans are $299, $499 or $999 a month. AI Essential includes 150 applications a month and AI Plus 300; Focused Search includes 250, Full Search 500 and Career Campaign 1,000. There is no placement fee and no percentage of your salary, and Scout does not guarantee interviews or offers. See [plans and pricing](/pricing) and [how Scout works](/how-it-works).
 
 ## What a job application VA should do
 
@@ -123,6 +145,22 @@ Your agreement should state that you retain the records and submitted document v
 ### What is the strongest alternative?
 
 Choose a managed human service when you want less supervision, AI assistance when the workflow is predictable, or reverse recruiting when applications are only one part of the need.
+
+### Can someone else apply to jobs for me?
+
+Yes. You can hand the application work to someone else, such as a virtual assistant, a managed human service or an AI application assistant, as long as they work from facts you have approved and keep a record you can check. You remain the candidate: Scout's Terms say you are responsible for the accuracy of the information in your profile and resume and for the applications you choose to submit. Scout (ApplyScout, applyscout.app) is a done-for-you job application service where a dedicated Human Assistant or an AI Assistant applies on your behalf, while what you want and how sensitive questions are answered stay with you. Scout does not guarantee interviews or offers, because employers decide who they interview and hire.
+
+### What should I keep control of when someone else applies for me?
+
+Keep the facts and the decisions: your target roles, locations, salary floor and blocked companies, your work authorization and sponsorship answers, and which questions must come back to you. Write them into a brief before anyone starts, keep your source resume and permit only truthful edits, and ask for a record of every submission. With Scout, you set roles, locations, salary floor and exclusions in a job profile, and when an employer asks something the profile cannot answer safely, the decision should come back to you.
+
+### Am I still responsible for what is submitted in my name?
+
+Yes. Someone else can fill in and submit the forms, but you remain the candidate. Scout's Terms say you are responsible for the accuracy of the information in your profile and resume and for the applications you choose to submit. That is why the first steps are a written brief of verified answers, an escalation list and a record of every submission.
+
+### How can I see what someone applied to for me?
+
+Ask for a record of every submission and its status. In Scout, your tracker lists every job, its status, the submission time and the resume used, and Human Assistant plans also save screenshots or records of important form answers. With a Human Assistant, you can message your assistant in WhatsApp if anything should change.
 
 ## Start with the process
 
