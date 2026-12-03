@@ -9,11 +9,13 @@ import { POST } from "../pages/api/app/onboarding";
 afterEach(() => setHumanAssistantsForTest(null));
 
 async function onboard(lane = "human", options: { phone?: string; savedName?: string; resumeError?: boolean; fields?: Record<string, string> } = {}) {
-  const writes: { table: string; value: any }[] = [];
+  const writes: { table: string; value: any; nullGuard: string | null }[] = [];
   const supabase = { from(table: string) {
     const chain: any = {};
+    let current: { table: string; value: any; nullGuard: string | null } | null = null;
     for (const method of ["select", "eq", "delete"]) chain[method] = () => chain;
-    for (const method of ["insert", "update"]) chain[method] = (value: any) => { writes.push({ table, value }); return chain; };
+    chain.is = (column: string) => { if (current) current.nullGuard = column; return chain; };
+    for (const method of ["insert", "update"]) chain[method] = (value: any) => { current = { table, value, nullGuard: null }; writes.push(current); return chain; };
     const result = () => table === "resumes"
       ? { data: { id: "resume-1", extraction_status: "complete", extracted_data: {} }, error: options.resumeError ? { message: "missing" } : null }
       : { data: { id: "profile-1" }, error: null };
@@ -69,6 +71,7 @@ describe("dashboard-first onboarding", () => {
     const { response, writes } = await onboard("ai", { phone: "", fields: { heard_from: "other", heard_from_other: "A podcast" } });
     expect(response.status).toBe(200);
     expect(writes.filter(write => write.table === "profiles").map(write => write.value)).toContainEqual({ heard_from: "other: A podcast" });
+    expect(writes.find(write => write.value?.heard_from === "other: A podcast")?.nullGuard).toBe("heard_from");
     expect(writes.find(write => write.table === "profiles")?.value).not.toHaveProperty("heard_from");
   });
   it("writes nothing extra when heard_from is left blank", async () => {

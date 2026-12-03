@@ -1,0 +1,36 @@
+---
+import { SIGNUP_HEARD_FROM_OPTIONS } from "../lib/attribution";
+
+interface Props {
+  idPrefix: string;
+  selectClass: string;
+  inputClass: string;
+  class?: string;
+}
+const { idPrefix, selectClass, inputClass, class: className = "" } = Astro.props;
+const selectId = `${idPrefix}-heard-from`;
+const helperId = `${idPrefix}-heard-help`;
+const otherId = `${idPrefix}-heard-other`;
+const inputId = `${idPrefix}-heard-other-input`;
+---
+<div class={className}>
+  <label class="block text-sm font-bold" for={selectId}>How did you hear about ApplyScout?</label>
+  <p id={helperId} class="mt-1 text-sm font-normal leading-relaxed text-ink-muted">Optional — this just helps us understand what's working. It doesn't change your account.</p>
+  <select id={selectId} name="heard_from" data-heard-from aria-describedby={helperId} class={selectClass}>
+    <option value=""></option>
+    {SIGNUP_HEARD_FROM_OPTIONS.map(([value, label]) => <option value={value}>{label}</option>)}
+  </select>
+  <div id={otherId} data-heard-other class="hidden">
+    <label class="mt-3 block text-sm font-bold" for={inputId}>Tell us (optional)</label>
+    <input id={inputId} name="heard_from_other" type="text" maxlength="120" autocomplete="off" class={inputClass} />
+  </div>
+</div>
+<script>
+  document.querySelectorAll("[data-heard-from]").forEach((node) => {
+    if (!(node instanceof HTMLSelectElement)) return;
+    const other = node.parentElement?.querySelector("[data-heard-other]");
+    const toggle = () => other?.classList.toggle("hidden", node.value !== "other");
+    node.addEventListener("change", toggle);
+    toggle();
+  });
+</script>

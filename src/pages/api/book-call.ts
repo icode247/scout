@@ -30,6 +30,8 @@ export const POST: APIRoute = async (context) => {
     // so the first word is the first name and the rest (possibly empty) the last.
     const fullName = text((body as any).full_name, LIMITS.full_name).replace(/\s+/g, " ");
     const [firstName, ...rest] = fullName.split(" ");
+    // Do not write heard_from here. Live booking_leads has no such columns, and /book-call
+    // stays frozen until the Dec 11-25 remeasure. The source field is added after Dec 25.
     const lead = {
       first_name: firstName || "",
       last_name: rest.join(" "),

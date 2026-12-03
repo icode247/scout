@@ -1,6 +1,7 @@
 import { createSupabaseServiceClient } from "./supabase";
 import { escapeHtml, fromAddress, sendScoutEmail, siteUrl } from "./email";
 import { SITE } from "../config/site";
+import { signupSourceMetadata, type SignupHeardFrom } from "./attribution";
 
 /**
  * Sends Scout's own sign-in email. Supabase's default magic link is a PKCE link:
@@ -9,7 +10,7 @@ import { SITE } from "../config/site";
  * on "That login link is invalid or expired". A token-hash link verifies on any
  * device. Returns false when email is not configured so the caller can fall back.
  */
-export async function sendSignInLink(email: string, next: string, origin: string): Promise<boolean> {
+export async function sendSignInLink(email: string, next: string, origin: string, signupSource?: SignupHeardFrom | null): Promise<boolean> {
   const admin = createSupabaseServiceClient();
   let generated = await admin.auth.admin.generateLink({ type: "magiclink", email });
   if (generated.error) {
@@ -21,6 +22,15 @@ export async function sendSignInLink(email: string, next: string, origin: string
   }
   const tokenHash = generated.data.properties?.hashed_token;
   if (!tokenHash) throw new Error("Sign-in link could not be generated");
+
+  // The link works on any device, so the answer cannot live only in a cookie.
+  // It stays in app_metadata (not the email) until the first sign-in copies it
+  // onto the profile. A blank field clears an answer staged by an earlier request.
+  const userId = generated.data.user?.id;
+  if (signupSource !== undefined && userId) {
+    const staged = await admin.auth.admin.updateUserById(userId, { app_metadata: signupSourceMetadata(signupSource) });
+    if (staged.error) console.error("[auth] signup source not staged", { message: staged.error.message });
+  }
 
   const link = new URL("/auth/callback", origin);
   link.searchParams.set("token_hash", tokenHash);

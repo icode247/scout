@@ -86,11 +86,13 @@ export const POST: APIRoute = async (context) => {
     }).eq("user_id", user.id);
     if (profileUpdate.error) throw profileUpdate.error;
 
-    // Optional "How did you hear about Scout?". Saved on its own so a failure (for example the
-    // attribution migration not applied yet) never blocks setup.
+    // Optional onboarding answer. Fills profiles.heard_from only while it is still null, so a
+    // signup-form answer — or any value already stored, including "other: <text>" from the
+    // original onboarding list — is kept. This path still uses its own option list and still
+    // stores free text inside heard_from. Saved on its own so a failure never blocks setup.
     const heardFrom = heardFromValue(form.get("heard_from"), form.get("heard_from_other"));
     if (heardFrom) {
-      const heardUpdate = await supabase.from("profiles").update({ heard_from: heardFrom }).eq("user_id", user.id);
+      const heardUpdate = await supabase.from("profiles").update({ heard_from: heardFrom }).eq("user_id", user.id).is("heard_from", null);
       if (heardUpdate.error) console.error("[onboarding] heard_from not saved", { code: heardUpdate.error.code, message: heardUpdate.error.message });
     }
 
