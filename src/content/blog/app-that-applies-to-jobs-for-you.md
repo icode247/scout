@@ -4,12 +4,13 @@ description: "Learn what job application apps and managed services actually do, 
 coverImage: "/assets/blog/app-that-applies-to-jobs-for-you-cover.webp"
 coverAlt: "Scout guide to apps and services that apply to jobs for you"
 pubDate: 2026-06-12
-updatedDate: 2026-07-16
+updatedDate: 2026-12-07
 author: "Scout Editorial Team"
 pillar: "Auto-Apply & Job Automation"
 targetKeyword: "app that applies to jobs for you"
 funnelStage: MOFU
 tags: ["auto-apply","job-application-service","human-assistant"]
+faqSchema: true
 draft: false
 ---
 
@@ -77,6 +78,24 @@ Scout offers both lanes on the same profile and application system:
 
 Plan features and application allowances can change, so use the live [pricing page](/pricing) rather than an old article or screenshot as the source of truth.
 
+## How many applications per month does a job application service send?
+
+It depends on the plan, so there is no standard number. Scout's published US plans send up to 150 applications a month on AI Essential, 300 on AI Plus, 250 on Focused Search, 500 on Full Search and 1,000 on Career Campaign. Your application allowance refreshes each month. The number is a plan allowance, not a promise of results: Scout does not guarantee interviews or offers, and fit and proof matter more than volume.
+
+Scout's US plans, in US dollars, as published on its [US page](/job-application-service/united-states):
+
+| Plan | Who does the work | Price per month | Applications per month | Cost per application (calculated) | 90 days prepaid |
+| --- | --- | --- | --- | --- | --- |
+| AI Essential | AI Assistant | $39 | 150 | about $0.26 | $105 |
+| AI Plus | AI Assistant | $79 | 300 | about $0.26 | $213 |
+| Focused Search | Human Assistant | $299 | 250 | about $1.20 | $807 |
+| Full Search | Human Assistant | $499 | 500 | about $1.00 | $1,347 |
+| Career Campaign | Human Assistant | $999 | 1,000 | about $1.00 | $2,697 |
+
+These are monthly prices, not one-time fees. Prepaying 90 days saves about 10%, and there is no placement fee or percentage of your salary. Human plans also add a dedicated WhatsApp group and screenshots of important form answers, which AI plans do not include. Plans change, so check the [pricing page](/pricing) for current allowances and terms.
+
+When you compare services, ask whether the number is an allowance or a target, whether failed or duplicate attempts count toward it, and what record you receive for each application. For how volume relates to results, see [application volume vs interview rate](/blog/application-volume-vs-interview-rate).
+
 ## Can an application app guarantee interviews?
 
 No responsible service can guarantee that an employer will interview or hire you. Outcomes depend on your experience, the labor market, compensation expectations, location, work authorization, competition, and interview performance.
@@ -116,6 +135,24 @@ See the full [job application bot safety guide](/blog/is-using-a-job-application
 An app that applies to jobs for you is valuable when it removes repetitive work without removing your control. The strongest services target appropriate roles, preserve truthful resume information, escalate sensitive questions, prevent duplicates, and show a reliable record of what was submitted.
 
 Scout is designed around those operating controls rather than a “submit everywhere” promise. Compare the [Human and AI workflows](/how-it-works), then choose the amount of judgment and evidence your search needs.
+
+## Frequently asked questions
+
+### How many applications per month does a job application service send?
+
+It depends on the plan, so there is no standard number. Scout's published US plans send up to 150 applications a month on AI Essential, 300 on AI Plus, 250 on Focused Search, 500 on Full Search and 1,000 on Career Campaign. Your application allowance refreshes each month. The number is a plan allowance, not a promise of results: Scout does not guarantee interviews or offers, and fit and proof matter more than volume.
+
+### Are Human Assistant prices monthly or a one-time fee?
+
+Monthly. Scout's Human Assistant plans are priced per month in US dollars: Focused Search is $299 a month for 250 applications, Full Search is $499 a month for 500 and Career Campaign is $999 a month for 1,000. Your application allowance refreshes each month, and you can cancel anytime. Prepaying 90 days saves about 10%. There is no placement fee or percentage of your salary.
+
+### How is the cost per application worked out?
+
+It is the monthly price divided by the monthly allowance. AI Essential is $39 for 150 applications, about $0.26 each. Focused Search is $299 for 250, about $1.20 each, and Full Search and Career Campaign work out to about $1.00 each. The figure is calculated from the published price and allowance, so it moves if either changes.
+
+### Is a higher monthly volume better?
+
+Not by itself. A larger allowance sends more applications, but it does not guarantee interviews or offers, and each application still needs to fit your target roles and leave a record you can check. Choose the volume that matches how many suitable roles your search really has.
 
 ## Sources and methodology
 
