@@ -5,6 +5,7 @@ seoDescription: "Usually not. The employer pays the recruiter, not you. See typi
 coverImage: "/assets/blog/do-recruitment-agencies-take-a-percentage-of-your-salary-cover.webp"
 coverAlt: "Scout guide to recruitment agency fees and who pays them"
 pubDate: 2026-09-11
+updatedDate: 2026-12-07
 lastmod: 2026-11-30
 author: "Scout Editorial Team"
 pillar: "Job Application Services"
@@ -17,6 +18,21 @@ draft: false
 **No. A legitimate recruitment agency does not take a percentage of your salary. The employer pays the recruiter a placement fee, usually a percentage of your first-year pay, and that money never comes out of your paycheck.** The two exceptions worth knowing are temp or contract staffing, where the agency keeps part of what the client pays for your hours, and a few narrow, regulated cases where candidate fees are legal.
 
 If someone asks you for money before you have a job, or wants a slice of your future salary, slow down. In many countries that request is illegal outright.
+
+## What percentage do recruiters take?
+
+**Agency recruiters do not take a percentage of your pay. The employer pays the recruiter, and the fee is usually quoted as a percentage of the role's first-year cash compensation.** SHRM, quoting search practitioners in a 2016 article, puts contingency fees at about 20 to 25 percent and the retained executive-search standard at about 33 percent of first-year salary, bonus and signing bonus. Your offer and your paycheck do not shrink to cover it.
+
+Here is the short version of the questions people ask most:
+
+| Question | Short answer | Paid out of your salary? |
+|---|---|---|
+| What percentage do recruiters take? | Contingency recruiters: about 20 to 25% of first-year cash pay. Retained executive search: about 33%. The employer pays ([SHRM](https://www.shrm.org/topics-tools/news/talent-acquisition/how-to-work-effectively-executive-search-firm), 2016). | No |
+| Do agencies take a cut of your pay? | Not for a permanent placement. On temp or contract work the agency keeps the gap between what the client pays and your wage. | No deduction; the gap is in the client's rate |
+| How much does a staffing agency take out of your salary? | It should not appear as a deduction. The agency's margin comes from the client's bill rate, not from your agreed pay. | Not as a line item |
+| Do agencies take a cut of your salary in the UK? | No fee for finding you work: the Employment Agencies Act 1973 bars it, with narrow exceptions ([legislation.gov.uk](https://www.legislation.gov.uk/ukpga/1973/35/section/6)). | No |
+
+Each answer is explained below. If you are comparing a percentage-based fee with a flat price, Scout publishes its plan prices on the [pricing page](/pricing).
 
 ## Who actually pays a recruiter
 
@@ -32,6 +48,16 @@ Say you accept a job paying $80,000. At a 20 percent contingency rate, the emplo
 
 The U.S. Federal Trade Commission puts it plainly: "[Honest placement firms do not typically charge a fee to job candidates. Instead, the hiring company pays them a fee to find qualified candidates.](https://consumer.ftc.gov/articles/job-scams)"
 
+## Do agencies take a cut of your pay?
+
+**It depends on the kind of agency, and for a permanent job the answer is no.**
+
+- **Permanent-placement recruiters** are paid by the employer after a hire. Your salary is what the offer letter says.
+- **Temp and contract staffing agencies** are often your legal employer. The client pays the agency for your hours, the agency pays you, and it keeps the difference. That is a markup on the client's bill, not a deduction from your wage.
+- **Candidate-paid models** are narrow and regulated where they are legal at all, and they are tied to a real placement (see the next section). A request for a share of your salary after you start is a red flag.
+
+A flat-fee [job application service](/job-application-service) is a different model again: you pay a fixed price for application work, not a share of your pay.
+
 ## Where charging candidates is banned or capped
 
 Rules vary by country and sometimes by state. This is a plain-English summary, not legal advice. If money is at stake, check the current rules where you live or ask a local labour authority.
@@ -45,6 +71,12 @@ Rules vary by country and sometimes by state. This is a plain-English summary, n
 **New York State.** New York takes a different route. Licensed agencies may charge some applicants, but only "[after such agency has been responsible for referring such job applicant to an employer](https://codes.findlaw.com/ny/general-business-law/gbs-sect-185/)" and the person has been hired, under a written contract. For office, professional and executive jobs (Class B), the cap is a share of the first full month's pay, rising to 60 percent where monthly pay is $1,650 or more. The same section generally bars agencies from taking an advance fee or deposit.
 
 Notice the pattern. Even where candidate fees are legal, the law ties them to a real placement, caps them, and requires paperwork. A fee for "registration," "processing" or "guaranteed interviews" before anything has happened fits none of those models.
+
+## Do recruitment agencies take a cut of your salary in the UK?
+
+**No. In the UK, an employment agency generally cannot charge you a fee for finding you work.** Section 6 of the Employment Agencies Act 1973 bars an agency from requesting or receiving a fee from a person for finding them employment, except in cases the Secretary of State prescribes. GOV.UK's guidance for agencies says the same in plain words: an agency cannot [charge a fee to a work-seeker for work finding services](https://www.gov.uk/employment-agencies-and-businesses) or make unlawful deductions from pay. The narrow exceptions (mainly performers and models) are covered in the UK paragraph above.
+
+For temp work in the UK, check your payslip for any deduction beyond tax and items you agreed to, and get your pay rate in writing before you start. This is a plain-English summary, not legal advice.
 
 ## Staffing and temp agencies: the markup, not your salary
 
@@ -62,6 +94,12 @@ What to check on a temp role:
 - Who your legal employer is, and who pays you.
 - Whether there is a fee if the client hires you permanently. That fee should be charged to the client, not to you.
 - Whether any deductions appear on your payslip beyond taxes and items you agreed to.
+
+## How much does a staffing agency take out of your salary?
+
+**Usually nothing is taken out of your pay for the agency. Its margin is the gap between what the client is billed and what you are paid.** That gap varies by agency, client and role, and agencies do not publish it per worker. For scale, the Kelly figure above (a 20.1 percent company-wide gross profit rate for 2025) is one large US firm's average across its whole business. It is not what any one agency keeps from your assignment.
+
+So the useful question is not "what percentage do you take?" but "what is my pay rate, who is my employer, and what appears on my payslip?" Use the checklist above, and ask in writing before the first shift.
 
 ![Who pays the recruiter under each hiring model](/assets/blog/do-recruitment-agencies-take-a-percentage-of-your-salary-infographic-1.webp)
 
@@ -105,7 +143,7 @@ So the honest version of a paid service tells you exactly what work you are buyi
 
 ## Where Scout fits
 
-Scout is a flat-fee application service, not an agency. With the [Scout Human Assistant](/human-job-application-service), a dedicated person finds roles that match your profile, tailors your resume using your real experience (nothing invented), and applies for you. You talk to them in a private WhatsApp group, and your dashboard shows each job, the resume used, and screenshots of important form answers.
+Scout is a flat-fee [job application service](/job-application-service), not an agency. With the [Scout Human Assistant](/human-job-application-service), a dedicated person finds roles that match your profile, tailors your resume using your real experience (nothing invented), and applies for you. You talk to them in a private WhatsApp group, and your dashboard shows each job, the resume used, and screenshots of important form answers.
 
 Plans are monthly, starting at $299 for Focused Search with 250 applications a month, and you can cancel anytime. There is no placement fee and no percentage of salary. The plan price is the only fee. If a job you asked for cannot be applied to because it expired or is not a fit, it does not count against your plan. Scout does not guarantee interviews, because employers make that call. If you would rather do more yourself, the AI Assistant starts at $39 a month. Full details are on the [pricing page](/pricing) and in the [terms](/terms).
 
