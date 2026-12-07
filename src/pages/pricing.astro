@@ -41,11 +41,11 @@ const pricingDescription = `Job application service pricing: AI Assistant from $
 const checkoutState = Astro.url.searchParams.get("checkout");
 // AI allowances were raised at the same price; the catalog holds the old figures.
 const boost = (plan: Plan) => allowanceBoost(plan, region);
-const essential = plansForLane("ai", "standard")[0];
+const humanMonthly = plansForLane("human", "standard").map((plan) => `${plan.name} is ${price(plan)} a month`).join(", ").replace(/, ([^,]*)$/, " and $1");
 const regionNote = region ? `Prices for ${REGIONS[region].country} · billed in ${REGIONS[region].currency} at checkout` : null;
 
 const faqs=[
- ...(boost(essential) ? [{q:"Did the AI plans change?",a:`Yes. On November 20, 2026 the AI allowances went up and the prices stayed the same. ${essential.name} went from ${boost(essential)!.previousQuota} to ${essential.applicationsQuota} applications a month, and AI Plus from 200 to 300. The 90-day plans went up in step.`}] : []),
+ {q:"Are Human Assistant plans monthly or a one-time fee?",a:`Monthly. Human Assistant plans are monthly subscriptions: ${humanMonthly}. Each month you pay for that month's application allowance, and you can cancel anytime from Settings. The 90-day option is the same plan prepaid for three months at about 10% less. There is no placement fee and no percentage of your salary.`},
  {q:"Why are AI and Human priced differently?",a:"Both are monthly subscriptions. AI uses automated fulfillment, so it costs less. Human service includes labor, a dedicated WhatsApp relationship, judgment on application questions, and detailed evidence."},
  {q:"What is the 90-day option?",a:"It is the same plan, prepaid for 90 days at about 10% less. You pay once for three months and receive three months of applications up front instead of being billed monthly."},
  {q:"How does Human Assistant billing work?",a:"Human Assistant plans are monthly subscriptions. Each month you pay for that month's application allowance, and you can cancel anytime from Settings. The 90-day option bills every three months at a lower rate."},
@@ -107,9 +107,6 @@ const faqs=[
       else apply(initial);
     })();
   </script>
-  {boost(essential) && <div class="bg-human-500 px-4 py-2.5 text-center text-sm font-extrabold text-white" role="status">
-    New: {essential.name} now includes {essential.applicationsQuota} applications a month, up from {boost(essential)!.previousQuota}, for the same {price(essential)}.
-  </div>}
   <PlanFinder region={region} signedIn={signedIn} />
 
   {(checkoutState === "error" || checkoutState === "cancelled") && <div class="bg-human-50 py-4 text-center text-sm font-bold text-human-700" role="status">{checkoutState === "error" ? "We could not open checkout just now. Please try again, or book a free call and we will help." : "Checkout was cancelled. Your plan is still here whenever you are ready."}</div>}
