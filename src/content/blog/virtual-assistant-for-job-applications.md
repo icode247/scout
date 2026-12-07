@@ -4,7 +4,7 @@ description: "Learn how to hire and manage a job application virtual assistant, 
 coverImage: "/assets/blog/virtual-assistant-for-job-applications-cover.webp"
 coverAlt: "Scout guide to using a virtual assistant for job applications"
 pubDate: 2026-08-10
-updatedDate: 2026-12-08
+updatedDate: 2026-12-07
 author: "Scout Editorial Team"
 pillar: "Human Job Application Services"
 targetKeyword: "virtual assistant for job applications"
