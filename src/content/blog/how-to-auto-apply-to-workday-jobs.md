@@ -113,7 +113,7 @@ Record the company, title, requisition ID, source URL, date, status, resume vers
 
 Scout's [Workday page](/auto-apply/workday) explains the supported workflow. Users can create job profiles for different role and location strategies, choose how resumes are handled, and track applications in one dashboard.
 
-The [AI Assistant](/ai-job-application-assistant) offers a lower-cost automated lane. The [Human Assistant](/human-job-application-service) adds a dedicated person in WhatsApp and detailed evidence for important form answers. Use the Human lane when your application questions require more judgment.
+The [AI Assistant](/ai-job-application-assistant) offers a lower-cost automated lane. The [Human Assistant](/human-job-application-service) adds a dedicated person in WhatsApp and detailed evidence for important form answers. Use the Human lane when your application questions require more judgment. The [job application service](/job-application-service) page compares both lanes.
 
 Because employer forms and authentication flows change, no service should promise that every Workday application will complete without review or exception handling.
 

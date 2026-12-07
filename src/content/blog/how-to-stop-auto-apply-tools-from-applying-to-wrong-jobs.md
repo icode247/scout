@@ -1,9 +1,11 @@
 ---
 title: "How to Stop Auto-Apply From Choosing Wrong Jobs"
 description: "Stop wrong-fit applications using hard eligibility filters, separate profiles, exclusions, small-batch audits, escalation, and quality checks."
+seoDescription: "Block ineligible roles before calculating fit, keep one profile per search, write exclusions, and review the first 20 applications. Pause if errors repeat."
 coverImage: "/assets/blog/how-to-stop-auto-apply-tools-from-applying-to-wrong-jobs-cover.webp"
 coverAlt: "Scout guide to stopping auto-apply tools from choosing wrong-fit jobs"
 pubDate: 2026-08-19
+lastmod: 2026-12-07
 author: "Scout Editorial Team"
 pillar: "Application Accuracy & Safety"
 targetKeyword: "how to stop auto apply tools from applying to the wrong jobs"

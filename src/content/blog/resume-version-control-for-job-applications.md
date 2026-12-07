@@ -118,7 +118,7 @@ Decide whether the error is material. A spacing problem rarely needs employer co
 
 ## How Scout records resume use
 
-Scout preserves resumes and records the resume associated with an application. The [AI Assistant](/ai-job-application-assistant) is designed for repeatable profiles, while the [Human Assistant](/human-job-application-service) adds detailed evidence for important form answers and direct communication. Current plan allowances are on the [pricing page](/pricing).
+Scout's [job application service](/job-application-service) preserves resumes and records the resume associated with an application. The [AI Assistant](/ai-job-application-assistant) is designed for repeatable profiles, while the [Human Assistant](/human-job-application-service) adds detailed evidence for important form answers and direct communication. Current plan allowances are on the [pricing page](/pricing).
 
 No service should be judged only by how polished its drafts look. Ask whether it preserves the original, exposes the submitted copy, and can trace a correction across affected applications.
 
