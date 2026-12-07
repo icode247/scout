@@ -136,4 +136,4 @@ There's no fixed rule, but a posting that has been live for more than 30 to 60 d
 
 Use Report Fraud at reportfraud.police.uk or 0300 123 2040. It replaced Action Fraud in December 2025. In Scotland, call Police Scotland on 101.
 
-Want someone to vet postings and apply for you? [Book a call](/book-call) to see how Scout's Human Assistant works.
+Want someone to vet postings and apply for you? [Book a call](/book-call) to see how Scout's Human Assistant works. You can also read how a [job application service](/job-application-service) works before you decide.

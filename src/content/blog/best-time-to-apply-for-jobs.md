@@ -114,7 +114,7 @@ A few signals help:
 
 The hard part of applying early is not knowing the rule. It is checking postings every day while you have a job. Scout's [Human Assistant](/human-job-application-service) gives you a dedicated human assistant who finds roles matching your preferences and checks new postings in batches through the day, then tailors your resume using your real experience (never inventing anything) and applies for you. You coordinate in a WhatsApp group, and a dashboard shows each job, the resume used, and screenshots of important answers.
 
-Plans are monthly from $299 for Focused Search (250 applications per month), cancel anytime, no placement fee or salary percentage. Applying early improves your position in the queue; it does not guarantee interviews, and neither does Scout. The AI Assistant starts at $39 per month. See [how it works](/how-it-works) or compare plans on the [pricing page](/pricing). If you are weighing automation, [does AI applying to jobs work](/blog/does-ai-applying-to-jobs-work) covers the tradeoffs.
+Plans are monthly from $299 for Focused Search (250 applications per month), cancel anytime, no placement fee or salary percentage. Applying early improves your position in the queue; it does not guarantee interviews, and neither does Scout. The AI Assistant starts at $39 per month. See [how it works](/how-it-works) or compare plans on the [pricing page](/pricing). The [job application service](/job-application-service) overview shows what each lane covers. If you are weighing automation, [does AI applying to jobs work](/blog/does-ai-applying-to-jobs-work) covers the tradeoffs.
 
 ## FAQ
 
