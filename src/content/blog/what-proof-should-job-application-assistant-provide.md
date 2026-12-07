@@ -31,8 +31,6 @@ In Scout, every completed application leaves a receipt in your application log: 
 | Submitted | The application reached the employer workflow | The application log lists the company, role, resume used and submission time |
 | Evidence | Proof of what was entered | Human Assistant plans: screenshots or records of important form answers |
 
-Not sure whether a service submits for you or only prepares materials? See [do job application services submit applications for you](/blog/do-job-application-services-submit-applications) for the submit-versus-prepare answer.
-
 ## The minimum application receipt
 
 Every claimed submission should produce one application-level record containing:
