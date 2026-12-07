@@ -4,17 +4,34 @@ description: "Learn which application receipts, resume records, answer evidence,
 coverImage: "/assets/blog/what-proof-should-job-application-assistant-provide-cover.webp"
 coverAlt: "Checklist of proof a job application assistant should provide"
 pubDate: 2026-08-25
+updatedDate: 2026-12-07
 author: "Scout Editorial Team"
 pillar: "Application Accuracy & Safety"
 targetKeyword: "job application assistant proof"
 funnelStage: BOFU
 tags: ["submission-proof", "job-application-assistant", "application-tracking", "buyer-guide"]
+faqSchema: true
 draft: false
 ---
 
 **A job application assistant should provide enough evidence to identify the employer, role, requisition, source URL, submission time, status, and exact resume used.** Stronger proof also records important screening answers, confirmation details, exceptions, and corrections. An application count without job-level records is activity reporting, not evidence that suitable applications were completed accurately.
 
 Proof protects both sides: the candidate can inspect the work, and the assistant can show what was actually done.
+
+## How do you know the applications were actually submitted?
+
+You know by checking a record for each application, not by trusting a total. A trustworthy service shows, job by job, which status each application reached, when it was submitted and which resume was used. Prepared, attempted and submitted are different statuses, and attempts should not be counted as submissions.
+
+In Scout, every completed application leaves a receipt in your application log: the company, role, job profile, resume used, submission time, assistant lane and available evidence. The AI Assistant's tracker lists every job, its status, the submission time and the resume used. With a Human Assistant plan you can also open any application to see the job, the resume used, and screenshots or records of important form answers, which AI plans do not include. Scout does not guarantee interviews or offers, because employers decide who they interview and hire; the record shows what was done, not how an employer will respond.
+
+| What the record says | What it means | What Scout shows |
+| --- | --- | --- |
+| Prepared | Documents or answers are ready, but nothing was sent | Tailored resume language, cover notes and repeated answers for each role |
+| Attempted | Work began, but a form error, expired job, login, assessment or unanswered question stopped it | A pause that returns to you when the AI is uncertain; the Human Assistant answers questions in WhatsApp |
+| Submitted | The application reached the employer workflow | The application log lists the company, role, resume used and submission time |
+| Evidence | Proof of what was entered | Human Assistant plans: screenshots or records of important form answers |
+
+Not sure whether a service submits for you or only prepares materials? See [do job application services submit applications for you](/blog/do-job-application-services-submit-applications) for the submit-versus-prepare answer.
 
 ## The minimum application receipt
 
@@ -151,4 +168,26 @@ Neither lane guarantees interviews. The proof shows execution and helps you eval
 10. How quickly can the work be paused after an error?
 
 If the provider cannot demonstrate a sample receipt before purchase, treat its application totals cautiously.
+
+## Frequently asked questions
+
+### How do you know the applications were actually submitted?
+
+Look for a record of each application with its status, the submission time and the exact resume used, and treat prepared, attempted and submitted as separate statuses. In Scout, every completed application leaves a receipt in your application log, and Human Assistant plans also show screenshots or records of important form answers.
+
+### What is the difference between prepared, attempted and submitted?
+
+Prepared means documents or answers are ready, but nothing was sent. Attempted means work began, but a form error, expired job, login, assessment or unanswered question stopped it. Submitted means the application reached the employer workflow. Ask any service which status each application has reached.
+
+### Do I have to approve every application before it is sent?
+
+Not necessarily, but you choose how much control you keep. Scout's Terms say it helps you find matching jobs and submit applications you approve. With the AI Assistant, you can choose automatic approval for routine matches or require approval for every role, and if the AI is uncertain, the application can pause and return to you. With the Human Assistant, you can message your assistant in WhatsApp if anything should change.
+
+### Am I still responsible for what is submitted in my name?
+
+Yes. Scout's Terms say you are responsible for the accuracy of the information in your profile and resume and for the applications you choose to submit. That is why it helps to review the first applications and check the record before increasing volume.
+
+### Does a job application service guarantee interviews or offers?
+
+No. Scout does not guarantee interviews or offers, because employers decide who they interview and hire. What the service controls is the application work, and the record shows what was done.
 
